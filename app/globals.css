@@ -18,8 +18,9 @@
   --shadow: 0 1px 2px rgb(22 26 43 / 5%), 0 6px 20px rgb(22 26 43 / 5%);
 }
 
+/* The dark tokens are written twice: theme of the phone, then explicit choice. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ground: #12131d;
     --surface: #1b1d2b;
     --sunken: #282b3c;
@@ -36,10 +37,35 @@
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #12131d;
+  --surface: #1b1d2b;
+  --sunken: #282b3c;
+  --ink: #eceef6;
+  --muted: #a0a6bd;
+  --line: #2f3347;
+  --a: #3a93d6;
+  --b: #e5577c;
+  --duo: #a482cf;
+  --over: #f0a44b;
+  --danger: #ff8a80;
+  --on-ink: #12131d;
+  --shadow: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
 }
 
 body {
@@ -644,7 +670,8 @@ svg {
 }
 
 .chip input,
-.person input {
+.person input,
+.segmented input {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -666,6 +693,7 @@ svg {
 }
 
 .chip:has(:focus-visible),
+.segmented label:has(:focus-visible),
 .person:has(:focus-visible) {
   outline: 3px solid color-mix(in srgb, var(--ink) 55%, transparent);
   outline-offset: 2px;
@@ -959,6 +987,33 @@ svg {
 
 .install {
   margin-top: 14px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--sunken);
+}
+
+.segmented label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented label:has(:checked) {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .logout {
