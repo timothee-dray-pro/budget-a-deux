@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hors connexion</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 24px;
+        box-sizing: border-box;
+        background: light-dark(#eef1f6, #12131d);
+        color: light-dark(#161a2b, #eceef6);
+        font-family: system-ui, sans-serif;
+        line-height: 1.4;
+        text-align: center;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 1.375rem;
+      }
+      a {
+        margin-top: 8px;
+        padding: 14px 22px;
+        border-radius: 16px;
+        background: light-dark(#161a2b, #eceef6);
+        color: light-dark(#fff, #12131d);
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pas de connexion</h1>
+    <p>Ton budget s’affichera dès que tu seras de nouveau en ligne.</p>
+    <a href="">Réessayer</a>
+  </body>
+</html>
