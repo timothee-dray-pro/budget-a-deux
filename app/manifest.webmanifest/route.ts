@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
-import { GROUND, parseScheme, SCHEME_COOKIE } from "@/lib/theme";
+import type { NextRequest } from "next/server";
+import { GROUND, parseScheme } from "@/lib/theme";
 
 // Android paints the system bars of an installed app from the manifest, so it is
 // served in the colours of the theme used on this phone.
-export async function GET() {
-  const ground = GROUND[parseScheme((await cookies()).get(SCHEME_COOKIE)?.value)];
+export function GET(request: NextRequest) {
+  const ground = GROUND[parseScheme(request.nextUrl.searchParams.get("scheme"))];
   return Response.json(
     {
       id: "/",

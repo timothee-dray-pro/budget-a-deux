@@ -1,4 +1,4 @@
-import { SCHEME_COOKIE, THEME_COOKIE, type Theme } from "@/lib/theme";
+import { manifestUrl, SCHEME_COOKIE, THEME_COOKIE, type Theme } from "@/lib/theme";
 
 function write(name: string, value: string) {
   const secure = location.protocol === "https:" ? "; secure" : "";
@@ -11,4 +11,11 @@ export function rememberTheme(theme: Theme) {
   const scheme = theme === "auto" ? (systemDark ? "dark" : "light") : theme;
   write(THEME_COOKIE, theme);
   write(SCHEME_COOKIE, scheme);
+  // Android freezes the system bar colour when the app is installed. A new
+  // address makes the browser read the manifest again, so an installation
+  // started right after a theme change gets the right colour.
+  const link = document.querySelector('link[rel="manifest"]');
+  if (link && link.getAttribute("href") !== manifestUrl(scheme)) {
+    link.setAttribute("href", manifestUrl(scheme));
+  }
 }

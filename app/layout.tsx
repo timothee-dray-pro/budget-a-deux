@@ -4,7 +4,14 @@ import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { ThemeSync } from "@/components/ThemeSync";
-import { GROUND, parseTheme, THEME_COOKIE } from "@/lib/theme";
+import {
+  GROUND,
+  manifestUrl,
+  parseScheme,
+  parseTheme,
+  SCHEME_COOKIE,
+  THEME_COOKIE,
+} from "@/lib/theme";
 import "./globals.css";
 
 const font = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font" });
@@ -39,11 +46,11 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const theme = await getTheme();
+  const scheme = parseScheme((await cookies()).get(SCHEME_COOKIE)?.value);
   return (
     <html lang="fr" className={font.variable} data-theme={theme}>
       <head>
-        {/* With credentials: the manifest depends on the theme cookie. */}
-        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
+        <link rel="manifest" href={manifestUrl(scheme)} />
       </head>
       <body>
         {children}
